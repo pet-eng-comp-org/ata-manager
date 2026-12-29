@@ -1,3 +1,4 @@
+from datetime import datetime
 from googleapiclient.errors import HttpError
 import schedule
 
@@ -108,6 +109,22 @@ class Spreadsheet:
       return 0
 
   # ===============================================
+  # Le a data limite de pausa na celula H2 (DD/MM/AAAA). Celula vazia ou
+  # formato invalido nao pausam a execucao.
+  def get_pause_until(self):
+    if len(self.content) < 2:
+      return None
+    valor = self.__campo(self.content[1], 7)
+    texto = "" if valor is None else str(valor).strip()
+    if not texto:
+      return None
+    try:
+      return datetime.strptime(texto, "%d/%m/%Y").date()
+    except ValueError:
+      print(f"Data invalida na coluna Pausar ate (H2): '{texto}'. Use DD/MM/AAAA; ignorando pausa.")
+      return None
+
+  # ===============================================
   # Presentes: linhas com nome (coluna A) e presenca (coluna D) diferente de 0.
   def __presentes(self):
     return [
@@ -116,6 +133,9 @@ class Spreadsheet:
       if self.__campo(pessoa, 0).strip()
       and self.__numero(self.__campo(pessoa, 3)) != 0
     ]
+
+  def has_enough_present(self):
+    return len(self.__presentes()) >= 2
 
   # ===============================================
   # Seleciona, entre os candidatos, o primeiro com status 0 para o cargo. Se
