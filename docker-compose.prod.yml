@@ -12,8 +12,8 @@
 services:
   ata-manager:
     container_name: ata-manager
-    # ghcr.io/pet-eng-comp-org/ata-manager:sha-0d58d85a7cc64ad45bb573a7544a9d5209c7f4d7
-    image: ghcr.io/pet-eng-comp-org/ata-manager@sha256:9cd862d40def3ac7bedccbfaa910a0874abd34d4d774c932d1f8f5b7b15f8e99
+    # ghcr.io/pet-eng-comp-org/ata-manager:sha-32f330d7735d7e1505a8fa2b70abf687d655833a
+    image: ghcr.io/pet-eng-comp-org/ata-manager@sha256:65f56ed7d20b761dc7e6b1d12f8716af6adb2db724cace10689f0f55bdc9abd7
     logging:
       driver: json-file
       options:
